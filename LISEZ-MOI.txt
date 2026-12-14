@@ -22,7 +22,7 @@ AVANT DE PUBLIER : À REMPLACER DANS index.html
 Ouvre index.html dans un éditeur de texte (VS Code par exemple) et cherche le caractère [
 pour trouver chaque champ :
 
-[TON NUMÉRO]            Ton numéro de téléphone (il apparaît aussi dans les liens tel:).
+[TON NUMÉRO]            Fait : 04 48 07 28 42.
 [ton.email@exemple.fr]  Ton adresse e-mail (aussi dans le lien mailto: du formulaire).
 [TON NOM]               Ton nom et prénom (obligatoire dans les mentions légales).
 [ADRESSE]               Ton adresse professionnelle.
