@@ -23,7 +23,7 @@ Ouvre index.html dans un éditeur de texte (VS Code par exemple) et cherche le c
 pour trouver chaque champ :
 
 [TON NUMÉRO]            Fait : 04 48 07 28 42.
-[ton.email@exemple.fr]  Ton adresse e-mail (aussi dans le lien mailto: du formulaire).
+[ton.email@exemple.fr]  Fait : tramontech@outlook.fr.
 [TON NOM]               Ton nom et prénom (obligatoire dans les mentions légales).
 [ADRESSE]               Ton adresse professionnelle.
 [NUMÉRO SIRET]          Ton numéro SIRET.
