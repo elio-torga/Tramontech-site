@@ -54,7 +54,6 @@ header{position:sticky;top:0;z-index:5;background:var(--sand);border-bottom:1px 
 <nav class="links" aria-label="Sections">
 <a href="#services">Services</a>
 <a href="#tarifs">Tarifs</a>
-<a href="#pros">Assos et commerces</a>
 <a href="#contact">Contact</a>
 </nav>
 <a class="btn main" href="#contact">Nous appeler</a>
@@ -141,57 +140,31 @@ header{position:sticky;top:0;z-index:5;background:var(--sand);border-bottom:1px 
 
 <style>
 .prices{background:var(--sand)}
-.prices .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start}
-.prices .wrap>div:first-child{display:flex;flex-direction:column;gap:14px}
+.prices-head{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;max-width:760px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;margin-bottom:22px}
+.box{background:var(--card);border-radius:22px;padding:28px}
+.box h3{font-size:26px;color:var(--link);margin-bottom:6px}
+.box>p{color:var(--soft);font-size:17px;margin-bottom:10px}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.box li small{display:block;color:var(--soft);font-size:15px}
+.box strong{white-space:nowrap;font-family:'Outfit',sans-serif;font-size:19px}
 .note{font-size:16px;color:var(--soft)}
-.list{background:var(--card);border-radius:22px;padding:8px 26px;list-style:none;margin:0}
-.list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.list li:last-child{border-bottom:0}
-.list strong{white-space:nowrap;font-family:'Outfit',sans-serif;font-size:20px}
-@media(max-width:820px){.prices .wrap{grid-template-columns:1fr;gap:24px}.list{padding:4px 18px}}
+.btn.dark{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){.box{padding:20px}}
 </style>
 <section class="sec prices" id="tarifs">
 <div class="wrap">
-<div>
-<h2>Des prix clairs, annoncés à l'avance</h2>
-<p>Pas de facture qui grimpe : vous savez combien ça coûte avant que je commence.</p>
-<p class="note">Déplacement offert à Saint-Laurent et au Barcarès, 8 € au-delà.</p>
+<div class="prices-head">
+<h2>Tarifs</h2>
+<p>Des prix clairs, annoncés avant de commencer.</p>
 </div>
-<ul class="list" id="price-list"></ul>
-</div>
-</section>
-
-<style>
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;margin-bottom:26px}
-.box{border:2px solid var(--line);border-radius:22px;padding:28px}
-.box h3{font-size:26px;color:var(--link);margin-bottom:6px}
-.box p{color:var(--soft);font-size:17px;margin-bottom:10px}
-.box ul{list-style:none;margin:0;padding:0}
-.box li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
-.box strong{white-space:nowrap}
-.btn.dark{background:var(--ink);color:var(--bg)}
-</style>
-<section class="sec" id="pros">
-<div class="wrap">
-<h2>Associations et commerces</h2>
 <div class="duo">
-<div class="box"><h3>Pour les associations</h3><p>Moins de paperasse, plus de temps pour vos membres.</p><ul id="assos"></ul></div>
-<div class="box"><h3>Pour les commerces</h3><p>Soyez trouvés sur Google par les habitants et les touristes.</p><ul id="shops"></ul></div>
+<div class="box"><h3>Design</h3><p>Affiches, logos et identité visuelle pour les associations et les commerces.</p><ul id="design"></ul></div>
+<div class="box"><h3>Numérique</h3><p>Aide à domicile, fiche Google et outils pour les associations.</p><ul id="numerique"></ul></div>
 </div>
+<p class="note" style="margin-bottom:22px">Déplacement offert à Saint-Laurent et au Barcarès, 8 € au-delà. TVA non applicable, article L. 233-3 du CIBS.</p>
 <a class="btn dark" href="#contact">Demander un devis gratuit</a>
-</div>
-</section>
-
-<style>
-.about{background:var(--sand)}
-.about .wrap{max-width:820px;display:flex;flex-direction:column;gap:16px}
-.about p{font-size:19px}
-</style>
-<section class="sec about">
-<div class="wrap">
-<h2>Un informaticien d'ici</h2>
-<p>Mes grands-parents vivent ici, et j'ai commencé en aidant leurs voisins : installer les mails d'une voisine, créer l'appli du club de mon papi… Aujourd'hui, j'en ai fait mon métier.</p>
-<p>Ma règle : prendre le temps, expliquer avec des mots simples, et vous laisser autonome. Et je ne garde jamais vos mots de passe ni vos codes bancaires.</p>
 </div>
 </section>
 
@@ -262,11 +235,9 @@ const services=[
 ];
 document.getElementById('services-list').innerHTML=services.map(([ic,t,d])=>`<div class="card"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--link)" aria-hidden="true">${ic}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-const prices=[['Intervention express (moins de 30 min)','25 €'],['Aide à domicile, 1re heure','35 €'],['Puis la demi-heure','18 €'],['Nouveau téléphone ou tablette','50 €'],['Tri et sauvegarde des photos','45 €'],['Forfait Tranquillité (1 visite par mois)','30 € / mois']];
-const li=a=>a.map(([n,p])=>`<li><span>${n}</span><strong>${p}</strong></li>`).join('');
-document.getElementById('price-list').innerHTML=li(prices);
-document.getElementById('assos').innerHTML=li([["Affiche d'événement",'50 €'],["Forfait com' pour la saison",'240 €'],['Appli de gestion des adhérents','15 € / mois'],['Atelier numérique (1 h 30)','100 €']]);
-document.getElementById('shops').innerHTML=li([['Fiche Google configurée','60 €'],['Site vitrine (1 page)','550 €'],["Site complet (jusqu'à 5 pages)",'1 100 €'],['Formule Tranquillité site','25 € / mois']]);
+const li=a=>a.map(([n,d,p])=>`<li><span>${n}${d?`<small>${d}</small>`:''}</span><strong>${p}</strong></li>`).join('');
+document.getElementById('design').innerHTML=li([["Affiche (voyage, événement d'association)",'PDF à imprimer et version réseaux sociaux','50 €'],["Déclinaison d'une affiche",'Flyer, story ou post','20 €'],['Forfait affiches pour la saison',"6 affiches dans l'année",'240 €'],["Logo d'association",'3 pistes, fichiers SVG et PNG','150 €'],['Logo de commerce','3 pistes, fichiers SVG et PNG','200 €'],["Identité visuelle d'association",'Logo, couleurs, polices, charte et 3 supports','350 €'],['Identité visuelle de commerce','Logo, couleurs, polices, charte et 3 supports','500 €']]);
+document.getElementById('numerique').innerHTML=li([['Fiche Google','Création ou reprise, photos, horaires, avis','60 €'],['Aide express à domicile','Moins de 30 min, déplacement compris','25 €'],['Aide à domicile, 1re heure','Dépannage, réglage, explications','35 €'],['Demi-heure supplémentaire','','18 €'],["Appli de gestion d'association",'Adhérents, cotisations, relances','Sur devis'],['Automatisation pour associations','Inscriptions, relances, e-mails automatiques','Sur devis']]);
 
 const form=document.getElementById('contact-form'),out=document.getElementById('form-out');
 form.addEventListener('submit',e=>{
